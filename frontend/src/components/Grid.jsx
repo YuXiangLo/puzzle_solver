@@ -17,22 +17,14 @@ const Grid = ({
     <div 
       tabIndex={isEditable ? 0 : -1}
       onFocus={onFocus}
+      className={`grid-container ${focusedCell ? 'focused' : ''}`}
       style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${cols}, 30px)`,
-        gap: '2px',
-        backgroundColor: '#333',
-        padding: '2px',
-        borderRadius: '4px',
-        width: 'fit-content',
-        outline: 'none',
-        border: focusedCell ? '2px solid #60a5fa' : '2px solid transparent',
-        transition: 'border-color 0.2s'
+        gridTemplateColumns: `repeat(${cols}, auto)`,
       }}
     >
       {grid.map((row, r) => 
         row.map((cell, c) => {
-          let backgroundColor = cell ? '#4ade80' : '#1f2937';
+          let cellClass = cell ? 'active' : 'inactive';
           const isFocused = focusedCell && focusedCell.r === r && focusedCell.c === c;
 
           if (highlightPlacement) {
@@ -40,7 +32,7 @@ const Grid = ({
             const ph = piece.length;
             const pw = piece[0].length;
             if (r >= pr && r < pr + ph && c >= pc && c < pc + pw && piece[r-pr][c-pc]) {
-              backgroundColor = '#f87171'; // Highlight piece being placed
+              cellClass = 'highlight';
             }
           }
 
@@ -48,26 +40,11 @@ const Grid = ({
             <div
               key={`${r}-${c}`}
               onClick={() => isEditable && onToggle && onToggle(r, c)}
+              className={`grid-cell ${cellClass} ${isFocused ? 'focused-cell' : ''}`}
               style={{
-                width: '30px',
-                height: '30px',
-                backgroundColor,
                 cursor: isEditable ? 'pointer' : 'default',
-                transition: 'background-color 0.2s',
-                position: 'relative',
-                boxShadow: isFocused ? 'inset 0 0 0 2px #60a5fa' : 'none',
-                zIndex: isFocused ? 1 : 0
               }}
-            >
-              {isFocused && (
-                <div style={{
-                  position: 'absolute',
-                  top: 0, left: 0, right: 0, bottom: 0,
-                  border: '2px solid #fff',
-                  pointerEvents: 'none'
-                }} />
-              )}
-            </div>
+            />
           );
         })
       )}

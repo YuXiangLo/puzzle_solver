@@ -4,6 +4,7 @@ import Grid from './components/Grid';
 import PieceEditor from './components/PieceEditor';
 import SolutionViewer from './components/SolutionViewer';
 import { Play, RotateCcw, Loader2, Camera } from 'lucide-react';
+import './App.css';
 
 const API_URL = 'http://192.168.1.113:8000';
 
@@ -148,117 +149,82 @@ function App() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#000', color: '#fff', padding: '40px' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <h1 style={{ marginBottom: '40px', fontSize: '32px', fontWeight: 'bold', textAlign: 'center' }}>
-          Puzzle Solver
-        </h1>
+    <div className="app-container">
+      <header className="app-header">
+        <h1 className="app-title">Puzzle Solver</h1>
+      </header>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
-          {/* Main Board Editor */}
-          <div onKeyDown={handleKeyDown}>
-            <h3 style={{ marginBottom: '20px' }}>Board Configuration</h3>
-            <p style={{ color: '#aaa', fontSize: '14px', marginBottom: '10px' }}>
-              Click or use arrow keys + space to toggle cells
-            </p>
-            <Grid 
-              grid={grid} 
-              onToggle={toggleCell} 
-              focusedCell={focusedCell}
-              onFocus={() => setFocusedCell({ r: 0, c: 0 })}
-            />
-            
-            <div style={{ marginTop: '20px', display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={handleScreenshotUpload}
-                accept="image/*"
-                style={{ display: 'none' }}
-              />
-              <button
-                onClick={() => fileInputRef.current.click()}
-                disabled={loading}
-                style={{
-                  backgroundColor: '#3b82f6',
-                  color: '#fff',
-                  border: 'none',
-                  padding: '12px 24px',
-                  borderRadius: '6px',
-                  fontWeight: 'bold',
-                  cursor: loading ? 'not-allowed' : 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <Camera size={20} /> Upload Screenshot
-              </button>
-
-              <button
-                onClick={solve}
-                disabled={loading}
-                style={{
-                  backgroundColor: '#4ade80',
-                  color: '#111',
-                  border: 'none',
-                  padding: '12px 24px',
-                  borderRadius: '6px',
-                  fontWeight: 'bold',
-                  cursor: loading ? 'not-allowed' : 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                {loading ? <Loader2 className="animate-spin" size={20} /> : <Play size={20} />}
-                Solve
-              </button>
-              
-              <button
-                onClick={clearGrid}
-                style={{
-                  backgroundColor: '#333',
-                  color: '#fff',
-                  border: 'none',
-                  padding: '12px 24px',
-                  borderRadius: '6px',
-                  fontWeight: 'bold',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <RotateCcw size={20} /> Clear Board
-              </button>
-            </div>
-
-            {error && (
-              <div style={{ marginTop: '20px', padding: '15px', backgroundColor: '#450a0a', color: '#f87171', borderRadius: '4px', border: '1px solid #7f1d1d' }}>
-                {error}
-              </div>
-            )}
-          </div>
-
-          {/* Piece Editor */}
-          <div>
-            <PieceEditor 
-              pieces={pieces} 
-              onPiecesChange={setPieces} 
-              onClearAll={clearPieces}
-            />
-          </div>
-        </div>
-
-        {solutionSteps.length > 0 && (
-          <SolutionViewer 
-            steps={solutionSteps} 
-            score={solutionScore}
-            onUseAsBase={useSolutionGrid}
+      <main className="main-layout">
+        {/* Main Board Editor */}
+        <section onKeyDown={handleKeyDown}>
+          <h3 className="section-title">Board Configuration</h3>
+          <p className="section-subtitle">
+            Click or use arrow keys + space to toggle cells
+          </p>
+          <Grid 
+            grid={grid} 
+            onToggle={toggleCell} 
+            focusedCell={focusedCell}
+            onFocus={() => setFocusedCell({ r: 0, c: 0 })}
           />
-        )}
-      </div>
+          
+          <div className="button-group">
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleScreenshotUpload}
+              accept="image/*"
+              style={{ display: 'none' }}
+            />
+            <button
+              onClick={() => fileInputRef.current.click()}
+              disabled={loading}
+              className="btn btn-primary"
+            >
+              <Camera size={20} /> Upload Screenshot
+            </button>
+
+            <button
+              onClick={solve}
+              disabled={loading}
+              className="btn btn-success"
+            >
+              {loading ? <Loader2 className="animate-spin" size={20} /> : <Play size={20} />}
+              Solve
+            </button>
+            
+            <button
+              onClick={clearGrid}
+              className="btn btn-secondary"
+            >
+              <RotateCcw size={20} /> Clear Board
+            </button>
+          </div>
+
+          {error && (
+            <div className="error-message">
+              {error}
+            </div>
+          )}
+        </section>
+
+        {/* Piece Editor */}
+        <section>
+          <PieceEditor 
+            pieces={pieces} 
+            onPiecesChange={setPieces} 
+            onClearAll={clearPieces}
+          />
+        </section>
+      </main>
+
+      {solutionSteps.length > 0 && (
+        <SolutionViewer 
+          steps={solutionSteps} 
+          score={solutionScore}
+          onUseAsBase={useSolutionGrid}
+        />
+      )}
     </div>
   );
 }

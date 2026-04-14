@@ -93,25 +93,14 @@ const PieceEditor = ({ pieces, onPiecesChange, onClearAll }) => {
   };
 
   return (
-    <div style={{ padding: '20px', border: '1px solid #444', borderRadius: '8px', backgroundColor: '#111' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-        <h3 style={{ color: '#fff', margin: 0 }}>Pieces Editor</h3>
+    <div className="piece-editor-container">
+      <div className="piece-editor-header">
+        <h3 className="section-title" style={{ margin: 0 }}>Pieces Editor</h3>
         {pieces.length > 0 && (
           <button 
             onClick={onClearAll}
-            style={{
-              backgroundColor: '#450a0a',
-              color: '#f87171',
-              border: '1px solid #7f1d1d',
-              padding: '4px 12px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 'bold',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px'
-            }}
+            className="btn btn-secondary"
+            style={{ padding: '4px 12px', fontSize: '12px', color: 'var(--error-color)', borderColor: 'var(--error-border)' }}
           >
             <Trash2 size={14} /> Clear All
           </button>
@@ -120,9 +109,9 @@ const PieceEditor = ({ pieces, onPiecesChange, onClearAll }) => {
       
       <div 
         onKeyDown={handleKeyDown}
-        style={{ marginBottom: '20px', border: '1px solid #333', padding: '10px', borderRadius: '4px' }}
+        className="piece-draw-area"
       >
-        <p style={{ color: '#aaa', fontSize: '14px', marginBottom: '10px' }}>Draw a piece (max 5x5):</p>
+        <p className="section-subtitle">Draw a piece (max 5x5):</p>
         <Grid 
           grid={currentPiece} 
           onToggle={toggleCell} 
@@ -132,45 +121,20 @@ const PieceEditor = ({ pieces, onPiecesChange, onClearAll }) => {
         />
         <button 
           onClick={addPiece}
-          style={{
-            marginTop: '10px',
-            backgroundColor: '#4ade80',
-            color: '#111',
-            border: 'none',
-            padding: '8px 16px',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '5px',
-            fontWeight: 'bold'
-          }}
+          className="btn btn-success"
+          style={{ marginTop: '15px' }}
         >
           <Plus size={18} /> Add Piece
         </button>
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px' }}>
+      <div className="pieces-list">
         {pieces.map((p, i) => (
-          <div key={i} style={{ position: 'relative', padding: '10px', backgroundColor: '#222', borderRadius: '4px' }}>
+          <div key={i} className="piece-item">
             <Grid grid={p} isEditable={false} />
             <button
               onClick={() => removePiece(i)}
-              style={{
-                position: 'absolute',
-                top: '-10px',
-                right: '-10px',
-                backgroundColor: '#f87171',
-                color: '#fff',
-                border: 'none',
-                borderRadius: '50%',
-                width: '24px',
-                height: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer'
-              }}
+              className="btn-remove-piece"
             >
               <Trash2 size={14} />
             </button>
