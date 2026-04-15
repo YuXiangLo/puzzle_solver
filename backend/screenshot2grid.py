@@ -114,10 +114,10 @@ def extract_board_and_blocks(img, debug=False, config=None):
     
     pieces_for_contours = cv2.bitwise_not(pieces_area) if config.get('invert_blocks', True) else pieces_area
     
-    # 1. Apply Morphological Closing to group separated blocks into cohesive pieces
+    # 1. Apply Morphological Dilation to group separated blocks into cohesive pieces
     kernel_size = config.get('grouping_kernel_size', 25)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel_size, kernel_size))
-    grouped_pieces = cv2.morphologyEx(pieces_for_contours, cv2.MORPH_CLOSE, kernel)
+    grouped_pieces = cv2.dilate(pieces_for_contours, kernel)
 
     # 2. Find contours on the fused image to identify the 3 overarching pieces
     contours_pieces, _ = cv2.findContours(grouped_pieces, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -211,7 +211,7 @@ def extract_board_and_blocks(img, debug=False, config=None):
     return board_state, pieces_matrices
 
 if __name__ == "__main__":
-    test_image_path = 'screenshot.png'
+    test_image_path = 'bug.jpg'
     image = cv2.imread(test_image_path)
     
     if image is None:
