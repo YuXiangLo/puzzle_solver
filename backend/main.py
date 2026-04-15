@@ -65,7 +65,7 @@ async def detect(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/solve", response_model=SolveResponse)
-async def solve(request: SolveRequest):
+def solve(request: SolveRequest):
     game = Game(rows=len(request.grid), cols=len(request.grid[0]))
     game.grid = np.array(request.grid)
     
